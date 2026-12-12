@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glowvia | Curated Canadian Finds Delivered to Bangladesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fff9fb;
+      --bg-blush: #ffeef5;
+      --bg-lavender: #f2eeff;
+      --bg-peach: #fff3ea;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --ink: #1b1325;
+      --ink-muted: #5f546e;
+      --primary: #e13b8c;
+      --primary-dark: #be2570;
+      --secondary: #7b5cfa;
+      --tertiary: #ff8a65;
+      --shadow-sm: 0 10px 28px rgba(123, 92, 250, 0.07);
+      --shadow-md: 0 22px 48px rgba(225, 59, 140, 0.14);
+      --shadow-glow: 0 12px 30px rgba(225, 59, 140, 0.34);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Animated Aurora Mesh & Floating Bubbles */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(255, 204, 229, 0.55), transparent 45%),
+        radial-gradient(circle at 88% 20%, rgba(217, 204, 255, 0.55), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(255, 226, 204, 0.55), transparent 50%);
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      animation: driftOrb 16s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 440px;
+      height: 440px;
+      background: rgba(255, 182, 217, 0.6);
+      top: -110px;
+      left: -90px;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: rgba(196, 181, 253, 0.55);
+      top: 32%;
+      right: -110px;
+      animation-delay: -5s;
+    }
+
+    .orb-3 {
+      width: 360px;
+      height: 360px;
+      background: rgba(254, 215, 170, 0.55);
+      bottom: -90px;
+      left: 20%;
+      animation-delay: -10s;
+    }
+
+    .sparkle-bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 214, 235, 0.45));
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 24px rgba(225, 59, 140, 0.08);
+      animation: riseBubble 18s linear infinite;
+    }
+
+    .sb-1 { width: 22px; height: 22px; left: 10%; bottom: -40px; animation-duration: 15s; }
+    .sb-2 { width: 34px; height: 34px; left: 28%; bottom: -60px; animation-duration: 21s; animation-delay: 3s; }
+    .sb-3 { width: 16px; height: 16px; left: 68%; bottom: -30px; animation-duration: 14s; animation-delay: 6s; }
+    .sb-4 { width: 28px; height: 28px; left: 85%; bottom: -50px; animation-duration: 19s; animation-delay: 1s; }
+
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, 32px) scale(1.1); }
+    }
+
+    @keyframes riseBubble {
+      0% { transform: translateY(0) scale(0.9); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-115vh) scale(1.15); opacity: 0; }
+    }
+
+    /* Glass Floating Header */
+    header {
+      position: sticky;
+      top: 16px;
+      z-index: 60;
+      padding: 0 16px;
+    }
+
+    .nav-bar {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-sm);
+      border-radius: var(--radius-pill);
+      padding: 12px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 800;
+      font-size: 1.38rem;
+      letter-spacing: 0.07em;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-gem {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 0 14px rgba(225, 59, 140, 0.75);
+      animation: heartbeat 2.2s infinite ease-in-out;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.38); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .nav-links a.nav-item {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a.nav-item::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.28s ease;
+    }
+
+    .nav-links a.nav-item:hover {
+      color: var(--primary);
+    }
+
+    .nav-links a.nav-item:hover::after {
+      width: 100%;
+    }
+
+    /* Shimmering Bubbly Buttons */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: #ffffff;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+    }
+
+    .btn:hover::before {
+      left: 140%;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 34px rgba(225, 59, 140, 0.42);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    .btn-soft {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1.5px solid rgba(225, 59, 140, 0.24);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-soft:hover {
+      background: var(--bg-blush);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-sm {
+      padding: 10px 19px;
+      font-size: 0.86rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 86px 0 64px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(225, 59, 140, 0.24);
+      padding: 9px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+      animation: popIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.2vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      max-width: 790px;
+      margin: 0 auto 20px;
+      animation: fadeUp 0.85s ease 0.1s both;
+    }
+
+    .hero h1 .italic-gradient {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--tertiary));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 6s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--ink-muted);
+      max-width: 590px;
+      margin: 0 auto 34px;
+      animation: fadeUp 0.85s ease 0.2s both;
+    }
+
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.85s ease 0.3s both;
+    }
+
+    /* Floating Showcase Pills */
+    .floating-showcase {
+      margin-top: 52px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      animation: fadeUp 0.85s ease 0.4s both;
+    }
+
+    .float-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-pill);
+      padding: 11px 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      animation: gentleFloat 4.5s ease-in-out infinite alternate;
+    }
+
+    .float-card:nth-child(2) { animation-delay: -1.5s; }
+    .float-card:nth-child(3) { animation-delay: -3s; }
+
+    @keyframes gentleFloat {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-7px); }
+    }
+
+    /* Infinite Brand Marquee Strip */
+    .marquee-wrap {
+      overflow: hidden;
+      padding: 18px 0;
+      background: rgba(255, 255, 255, 0.72);
+      border-top: 1px solid rgba(225, 59, 140, 0.12);
+      border-bottom: 1px solid rgba(225, 59, 140, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 36px;
+      animation: scrollMarquee 28s linear infinite;
+    }
+
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .marquee-dot {
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Sections */
+    section {
+      padding: 76px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 610px;
+      margin: 0 auto 46px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--primary);
+      background: var(--bg-blush);
+      padding: 7px 16px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+      border: 1px solid rgba(225, 59, 140, 0.16);
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 1rem;
+    }
+
+    /* Aesthetic Category Cards */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.38s ease, border-color 0.3s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-9px) scale(1.01);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(225, 59, 140, 0.28);
+    }
+
+    .icon-bubble {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      margin-bottom: 18px;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .bento-card:hover .icon-bubble {
+      transform: scale(1.15) rotate(-8deg);
+    }
+
+    .bg-rose { background: linear-gradient(135deg, #ffe0ee, #ffd1e6); }
+    .bg-lilac { background: linear-gradient(135deg, #ebe5ff, #ddd4ff); }
+    .bg-apricot { background: linear-gradient(135deg, #ffe8d6, #ffd9bd); }
+    .bg-mint { background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
+    .bg-sky { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
+    .bg-honey { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+
+    .bento-card h3 {
+      font-size: 1.24rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .bento-card p {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+
+    .bento-card .btn-soft {
+      width: 100%;
+    }
+
+    /* Interactive Brand Bubbles */
+    .brand-cloud {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius-xl);
+      padding: 44px 28px;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+
+    .pill-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 13px;
+      margin-top: 28px;
+    }
+
+    .brand-chip {
+      background: #ffffff;
+      border: 1.5px solid #f3e2ef;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      box-shadow: 0 6px 16px rgba(27, 19, 37, 0.04);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .brand-chip:hover {
+      transform: translateY(-5px) scale(1.06);
+      background: linear-gradient(135deg, var(--bg-blush), var(--bg-lavender));
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      box-shadow: 0 12px 24px rgba(225, 59, 140, 0.16);
+    }
+
+    /* How It Works */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .step-tile {
+      background: var(--surface);
+      border-radius: var(--radius-xl);
+      padding: 32px 26px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .step-tile:hover {
+      transform: translateY(-6px);
+    }
+
+    .num-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.08rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 22px rgba(225, 59, 140, 0.28);
+    }
+
+    .step-tile h3 {
+      font-size: 1.16rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .step-tile p {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .payment-pill-note {
+      margin-top: 30px;
+      background: linear-gradient(135deg, var(--bg-blush), var(--bg-lavender));
+      border: 1px solid rgba(225, 59, 140, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 20px 26px;
+      text-align: center;
+      font-size: 0.94rem;
+    }
+
+    /* Custom Request Form */
+    .request-box {
+      max-width: 580px;
+      margin: 0 auto;
+      background: var(--surface-solid);
+      border-radius: var(--radius-xl);
+      padding: 40px 34px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(225, 59, 140, 0.18);
+    }
+
+    .input-wrap {
+      margin-bottom: 18px;
+    }
+
+    .input-wrap label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 7px;
+    }
+
+    .input-wrap input,
+    .input-wrap textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 1.5px solid #eddbe8;
+      background: #fffcfe;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .input-wrap input:focus,
+    .input-wrap textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(225, 59, 140, 0.13);
+      background: #ffffff;
+    }
+
+    .input-wrap textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* Smart Facebook DM Helper Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(27, 19, 37, 0.45);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      max-width: 440px;
+      width: 100%;
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(27, 19, 37, 0.25);
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .modal-backdrop.active .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: #f6eff5;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .msg-preview {
+      background: var(--bg-cream);
+      border: 1.5px dashed rgba(225, 59, 140, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      margin: 16px 0 20px;
+      text-align: left;
+      white-space: pre-line;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 54px 0 42px;
+      text-align: center;
+      border-top: 1px solid rgba(225, 59, 140, 0.14);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .footer-brand {
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin: 18px 0;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links a.nav-item { display: none; }
+      .hero { padding: 60px 0 48px; }
+      .request-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Pastel Aurora & Bubbles -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="sparkle-bubble sb-1"></div>
+    <div class="sparkle-bubble sb-2"></div>
+    <div class="sparkle-bubble sb-3"></div>
+    <div class="sparkle-bubble sb-4"></div>
+  </div>
+
+  <!-- Glass Pill Navigation -->
+  <header>
+    <nav class="nav-bar">
+      <a href="#" class="logo">
+        <span class="logo-gem"></span>
+        GLOWVIA
+      </a>
+      <div class="nav-links">
+        <a href="#collections" class="nav-item">Collections</a>
+        <a href="#brands" class="nav-item">Brands</a>
+        <a href="#how-it-works" class="nav-item">How it Works</a>
+        <a href="#request" class="nav-item">Request</a>
+        <button type="button" class="btn btn-sm fb-dm-trigger" data-item="General Enquiry">
+          Message Us ↗
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span>Canada 🇨🇦 to Bangladesh 🇧🇩</span>
+          <span>•</span>
+          <span>Curated Finds, Sourced with Care</span>
+        </div>
+
+        <h1>
+          Your favourite Canadian finds, <span class="italic-gradient">a little closer.</span>
+        </h1>
+
+        <p>
+          Discover beauty, designer bags, activewear, and sweet treats sourced directly from Canada and delivered to Sylhet &amp; across Bangladesh.
+        </p>
+
+        <div class="hero-cta">
+          <button type="button" class="btn fb-dm-trigger" data-item="Availability & Price Quote">
+            💬 Message Glowvia on Facebook
+          </button>
+          <a href="#request" class="btn btn-soft">
+            ✨ Request a Custom Item
+          </a>
+        </div>
+
+        <div class="floating-showcase">
+          <div class="float-card">🛍️ 100% Authentic Canadian Stores</div>
+          <div class="float-card">💌 Personal BDT Price Quotes</div>
+          <div class="float-card">📦 Delivery to Sylhet &amp; Nationwide</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated Brand Marquee -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">The Ordinary <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Michael Kors <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">lululemon <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Glamnetic <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Coach <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">e.l.f. Cosmetics <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Nike <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">ALDO <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">adidas <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Ferrero Rocher <span class="marquee-dot">✦</span></span>
+        <!-- Duplicate for seamless loop -->
+        <span class="marquee-item">The Ordinary <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Michael Kors <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">lululemon <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Glamnetic <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Coach <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">e.l.f. Cosmetics <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Nike <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">ALDO <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">adidas <span class="marquee-dot">✦</span></span>
+        <span class="marquee-item">Ferrero Rocher <span class="marquee-dot">✦</span></span>
+      </div>
+    </div>
+
+    <!-- Curated Collections -->
+    <section id="collections">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Shop by Vibe</span>
+          <h2>Explore Glowvia Collections</h2>
+          <p>Tap any category to copy a ready-to-send message and open our Glowvia Facebook page.</p>
+        </div>
+
+        <div class="grid-cards">
+          <div class="bento-card reveal">
+            <div>
+              <div class="icon-bubble bg-rose">💄</div>
+              <h3>Skincare &amp; Makeup</h3>
+              <p>Viral serums, glow primers, and daily beauty staples from The Ordinary, e.l.f., and NARS.</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm fb-dm-trigger" data-item="Skincare & Makeup">
+              Ask Price on Facebook ↗
+            </button>
+          </div>
+
+          <div class="bento-card reveal">
+            <div>
+              <div class="icon-bubble bg-lilac">💅</div>
+              <h3>Nails &amp; Lashes</h3>
+              <p>Salon-ready Glamnetic press-on nails, magnetic lashes, and effortless at-home beauty details.</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm fb-dm-trigger" data-item="Nails & Lashes">
+              Ask Price on Facebook ↗
+            </button>
+          </div>
+
+          <div class="bento-card reveal">
+            <div>
+              <div class="icon-bubble bg-apricot">👜</div>
+              <h3>Bags &amp; Accessories</h3>
+              <p>Everyday handbags, crossbody bags, and wallets sourced from Michael Kors, Coach, and ALDO.</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm fb-dm-trigger" data-item="Bags & Accessories">
+              Ask Price on Facebook ↗
+            </button>
+          </div>
+
+          <div class="bento-card reveal">
+            <div>
+              <div class="icon-bubble bg-mint">👟</div>
+              <h3>Clothing &amp; Sportswear</h3>
+              <p>Cozy hoodies, activewear sets, and sneakers from Nike, adidas, and lululemon.</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm fb-dm-trigger" data-item="Clothing & Sportswear">
+              Ask Price on Facebook ↗
+            </button>
+          </div>
+
+          <div class="bento-card reveal">
+            <div>
+              <div class="icon-bubble bg-sky">🌸</div>
+              <h3>Signature Fragrance</h3>
+              <p>Original perfumes, body mists, and luxury fragrance gift sets straight from Canadian counters.</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm fb-dm-trigger" data-item="Signature Fragrance">
+              Ask Price on Facebook ↗
+            </button>
+          </div>
+
+          <div class="bento-card reveal">
+            <div>
+              <div class="icon-bubble bg-honey">🍫</div>
+              <h3>Chocolates &amp; Treats</h3>
+              <p>Ferrero Rocher, seasonal Canadian chocolates, and giftable boxes for someone special.</p>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm fb-dm-trigger" data-item="Chocolates & Treats">
+              Ask Price on Facebook ↗
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brands Cloud -->
+    <section id="brands">
+      <div class="container">
+        <div class="brand-cloud reveal">
+          <span class="kicker">Favourite Labels</span>
+          <h2 style="font-size: clamp(1.75rem, 3.2vw, 2.25rem); font-weight: 800; margin-bottom: 8px;">
+            Brands You Love
+          </h2>
+          <p style="color: var(--ink-muted); max-width: 520px; margin: 0 auto;">
+            Tap any brand pill to message us directly about items from that label—or ask for any other Canadian store!
+          </p>
+
+          <div class="pill-cluster">
+            <button type="button" class="brand-chip fb-dm-trigger" data-item="The Ordinary">The Ordinary</button>
+            <button type="button" class="brand-chip fb-dm-trigger" data-item="e.l.f. Cosmetics">e.l.f.</button>
+            <button type="button" class="brand-chip fb-dm-trigger" data-item="Glamnetic">Glamnetic</button>
+            <button type="button" class="brand-chip fb-dm-trigger" data-item="Michael Kors">Michael Kors</button>
+            <button type="button" class="brand-chip fb-dm-trigger" data-item="Coach">Coach</button>
+            <button type="button" class="brand-chip fb-dm-trigger" data-item="ALDO">ALDO</button>
+            <button type="button" class="brand-chip fb-dm-trigger" data-item="Nike">Nike</button>
+            <button type="button" class="brand-chip fb-dm-trigger" data-item="adidas">adidas</button>
+            <button type="button" class="brand-chip fb-dm-trigger" data-item="lululemon">lululemon</button>
+            <button type="button" class="brand-chip fb-dm-trigger" data-item="Ferrero Rocher">Ferrero Rocher</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Simple Process</span>
+          <h2>How Glowvia Works</h2>
+          <p>Three easy steps from browsing in Canada to unboxing in Bangladesh.</p>
+        </div>
+
+        <div class="steps-row">
+          <div class="step-tile reveal">
+            <div class="num-circle">1</div>
+            <h3>Send Us Your Pick</h3>
+            <p>Choose a category here or send us a photo, name, or Canadian store link in our Facebook DM.</p>
+          </div>
+
+          <div class="step-tile reveal">
+            <div class="num-circle">2</div>
+            <h3>Get a Personal Quote</h3>
+            <p>We verify stock in Canada and reply on Messenger with the full BDT price and next flight date.</p>
+          </div>
+
+          <div class="step-tile reveal">
+            <div class="num-circle">3</div>
+            <h3>Confirm &amp; Receive</h3>
+            <p>Approve your quote with bKash advance payment, and we carefully pack and deliver to Sylhet or your city.</p>
+          </div>
+        </div>
+
+        <div class="payment-pill-note reveal">
+          <strong>Good to know:</strong> No payments are collected on this website. All orders are confirmed personally via <strong>bKash</strong> in Facebook Messenger once you approve your quote.
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Product Request Form -->
+    <section id="request">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Personal Sourcing</span>
+          <h2>Can't Find What You're Looking For?</h2>
+          <p>Paste any Canadian link or product name below—we'll copy your request and open our Glowvia Facebook page.</p>
+        </div>
+
+        <div class="request-box reveal">
+          <form id="enquiryForm">
+            <div class="input-wrap">
+              <label for="customerName">Your Name</label>
+              <input type="text" id="customerName" placeholder="e.g., Tahmina" required />
+            </div>
+
+            <div class="input-wrap">
+              <label for="productName">Product Name or Canadian Store Link</label>
+              <input type="text" id="productName" placeholder="e.g., Coach Tabby Bag or Sephora Canada link" required />
+            </div>
+
+            <div class="input-wrap">
+              <label for="productDetails">Size, Shade, Colour, or Notes (Optional)</label>
+              <textarea id="productDetails" placeholder="e.g., Black colour, medium size, or gift wrap needed"></textarea>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%;">
+              Prepare &amp; Open Glowvia Page ↗
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-brand">GLOWVIA</div>
+      <p style="color: var(--ink-muted); font-weight: 500;">
+        Canada 🇨🇦 · Bangladesh 🇧🇩 — Curated finds, sourced with care
+      </p>
+      <div class="footer-links">
+        <a href="https://www.facebook.com/share/1CYKkL5XRH/" target="_blank" rel="noopener noreferrer">Glowvia Facebook Page</a>
+        <a href="#collections">Collections</a>
+        <a href="#brands">Brands</a>
+        <a href="#how-it-works">How it Works</a>
+        <a href="#request">Request a Product</a>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--ink-muted);">© 2026 Glowvia. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Smart Facebook DM Confirmation Modal -->
+  <div id="dmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeModal" aria-label="Close">✕</button>
+      <span class="kicker" style="margin-bottom: 8px;">Ready to Send</span>
+      <h3 id="modalTitle" style="font-size: 1.35rem; font-weight: 800;">Message Copied for Glowvia!</h3>
+      <p style="font-size: 0.9rem; color: var(--ink-muted); margin-top: 6px;">
+        Your enquiry is copied to your clipboard. Tap the button below to open our Glowvia Facebook page, click <strong>Message</strong>, and paste!
+      </p>
+      <div id="msgPreview" class="msg-preview"></div>
+      <div class="modal-actions">
+        <a id="openFbPageBtn" href="https://www.facebook.com/share/1CYKkL5XRH/" target="_blank" rel="noopener noreferrer" class="btn" style="width: 100%;">
+          Open Glowvia Facebook Page &amp; Message ↗
+        </a>
+        <button type="button" id="copyAgainBtn" class="btn btn-soft btn-sm" style="width: 100%;">
+          📋 Copy Message Again
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    const GLOWVIA_FB_URL = "https://www.facebook.com/share/1CYKkL5XRH/";
+    const modal = document.getElementById("dmModal");
+    const msgPreview = document.getElementById("msgPreview");
+    const openFbPageBtn = document.getElementById("openFbPageBtn");
+    const closeModalBtn = document.getElementById("closeModal");
+    const copyAgainBtn = document.getElementById("copyAgainBtn");
+    let latestMessage = "";
+
+    function triggerGlowviaDM(messageText) {
+      latestMessage = messageText;
+      if (navigator.clipboard && messageText) {
+        navigator.clipboard.writeText(messageText).catch(() => {});
+      }
+
+      msgPreview.textContent = messageText;
+      openFbPageBtn.href = GLOWVIA_FB_URL;
+      copyAgainBtn.textContent = "📋 Copy Message Again";
+      modal.classList.add("active");
+    }
+
+    copyAgainBtn.addEventListener("click", () => {
+      if (navigator.clipboard && latestMessage) {
+        navigator.clipboard.writeText(latestMessage).then(() => {
+          copyAgainBtn.textContent = "✅ Copied to Clipboard!";
+        }).catch(() => {});
+      }
+    });
+
+    // Close modal handlers
+    closeModalBtn.addEventListener("click", () => modal.classList.remove("active"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("active");
+    });
+
+    // Attach to all category, brand, and header buttons
+    document.querySelectorAll(".fb-dm-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.getAttribute("data-item") || "a product";
+        const msg = `Hi Glowvia! ✨ I'd love to check availability and pricing for: ${item}.`;
+        triggerGlowviaDM(msg);
+      });
+    });
+
+    // Attach to custom request form
+    document.getElementById("enquiryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      const product = document.getElementById("productName").value.trim();
+      const details = document.getElementById("productDetails").value.trim();
+
+      let msg = `Hi Glowvia! ✨ My name is ${name}.\nI'd like a price quote for: ${product}`;
+      if (details) {
+        msg += `\nDetails: ${details}`;
+      }
+
+      triggerGlowviaDM(msg);
+    });
+
+    // Scroll-Reveal Animation Observer
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+  </script>
+</body>
+</html>
